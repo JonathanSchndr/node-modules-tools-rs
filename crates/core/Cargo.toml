@@ -1,0 +1,18 @@
+[package]
+name = "node-modules-tools-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core node_modules inspection logic (ESM detection, install size, dependency graph)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+regex.workspace = true
+walkdir.workspace = true
+thiserror.workspace = true
+serde_yaml_ng.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
