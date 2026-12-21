@@ -1,0 +1,49 @@
+{
+  "name": "node-modules-tools-rs",
+  "version": "0.1.0",
+  "description": "High-performance Rust + NAPI-RS drop-in replacement for node-modules-tools",
+  "license": "MIT",
+  "main": "js/index.js",
+  "types": "js/index.d.ts",
+  "files": [
+    "js",
+    "index.js",
+    "index.d.ts",
+    "*.node"
+  ],
+  "napi": {
+    "binaryName": "node-modules-tools-rs",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc"
+    ]
+  },
+  "engines": {
+    "node": ">= 18"
+  },
+  "scripts": {
+    "build": "napi build --platform --release --output-dir native && node scripts/copy-native.mjs",
+    "build:debug": "napi build --platform --output-dir native && node scripts/copy-native.mjs",
+    "test": "pnpm run test:rust && pnpm run test:js",
+    "test:rust": "cargo test --workspace",
+    "test:js": "vitest run",
+    "lint": "cargo clippy --workspace --all-targets -- -D warnings",
+    "fmt": "cargo fmt --all"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.12.0",
+    "@types/node": "^22.15.30",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "packageManager": "pnpm@10.33.4",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
