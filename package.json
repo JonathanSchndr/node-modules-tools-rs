@@ -31,12 +31,15 @@
     "test": "pnpm run test:rust && pnpm run test:js",
     "test:rust": "cargo test --workspace",
     "test:js": "vitest run",
+    "bench": "pnpm build && node bench/run.mjs",
     "lint": "cargo clippy --workspace --all-targets -- -D warnings",
     "fmt": "cargo fmt --all"
   },
   "devDependencies": {
     "@napi-rs/cli": "^3.12.0",
     "@types/node": "^22.15.30",
+    "node-modules-tools": "^2.7.0",
+    "tinybench": "^6.2.5",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
   },
